@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "light_reserve": 15,
+  "max_stats": 4,
+  "max_buffs": 3,
+  "max_spawns": 2,
+  "event_light": {
+    "triggers": [
+      "jump",
+      "dash",
+      "parry",
+      "attack",
+      "hit"
+    ],
+    "opening_triggers": [
+      "jump",
+      "dash",
+      "attack"
+    ],
+    "min_radius": 32,
+    "max_radius": 90,
+    "min_duration": 1,
+    "max_duration": 4,
+    "base_cost": 4,
+    "radius_per_point": 16,
+    "forward_cost": 3,
+    "projectile": {
+      "max_damage": 2,
+      "max_duration": 2,
+      "damage_cost": 5,
+      "cooldown": 0.85,
+      "speed": 172
+    },
+    "trap": {
+      "min_duration": 2,
+      "max_duration": 5,
+      "range": 12,
+      "arm_delay": 0.20,
+      "base_cost": 4
+    },
+    "impact_slow": {
+      "max_strength": 2,
+      "max_seconds": 3,
+      "unit_cost": 2
+    },
+    "platform": {
+      "min_width": 24,
+      "max_width": 56,
+      "width_per_point": 8,
+      "min_duration": 2,
+      "max_duration": 5,
+      "base_cost": 6,
+      "cooldown": 1.25,
+      "max_active": 2,
+      "triggers": ["jump", "dash"]
+    },
+    "random_cost": 2,
+    "random_pool": [
+      "glowing star",
+      "glowing crystal",
+      "blue glowing orb",
+      "lantern",
+      "glowing mushroom",
+      "magic candle"
+    ]
+  },
+  "stats": {
+    "lower_gravity": {
+      "cost": 7,
+      "max": 3
+    },
+    "jump_height": {
+      "cost": 6,
+      "max": 3
+    },
+    "air_jump": {
+      "cost": 12,
+      "max": 4,
+      "legacy_max": 2,
+      "expanded_capability": "expanded_air_jumps"
+    },
+    "unlimited_air_jump": {
+      "cost": 48,
+      "max": 1,
+      "capability": "unlimited_air_jump"
+    },
+    "move_speed": {
+      "cost": 6,
+      "max": 4
+    },
+    "health": {
+      "cost": 6,
+      "max": 4
+    },
+    "defense": {
+      "cost": 7,
+      "max": 4
+    },
+    "dash_guard": {
+      "cost": 8,
+      "max": 3
+    },
+    "attack_power": {
+      "cost": 7,
+      "max": 4
+    },
+    "attack_reach": {
+      "cost": 7,
+      "max": 3
+    }
+  },
+  "buff_base_cost": 7,
+  "buff_duration_cost": 2,
+  "buff_strength_cost": 2,
+  "buff_special_cost": 4,
+  "challenge": {
+    "min_seconds": 8,
+    "max_seconds": 28,
+    "min_steps": 3,
+    "max_steps": 5,
+    "min_gap": 20,
+    "max_gap": 49,
+    "min_rise": -16,
+    "max_rise": 22,
+    "min_total_rise": -28,
+    "max_total_rise": 68,
+    "base_cost": 6,
+    "step_cost": 3,
+    "base_reward": 4,
+    "step_reward": 2,
+    "rule_cost": 2,
+    "bridge_cost": 2,
+    "max_bridges": 3,
+    "climb": {
+      "min_rise": 34,
+      "max_rise": 46,
+      "max_gap": 38,
+      "cost": 2
+    },
+    "max_rules": 6,
+    "max_time_bonus": 4,
+    "max_total_bonus": 10,
+    "max_shift": 12
+  },
+  "combat_trial": {
+    "min_seconds": 14,
+    "max_seconds": 55,
+    "max_waves": 3,
+    "max_per_wave": 3,
+    "max_enemies": 6,
+    "base_cost": 6,
+    "marksman_cost": 3,
+    "rusher_cost": 2,
+    "base_reward": 3,
+    "enemy_reward": 2
+  },
+  "linked_trial": {
+    "min_stages": 2,
+    "max_stages": 3,
+    "max_seconds": 100,
+    "stage_discount": 3,
+    "stage_reward_discount": 2
+  }
+}

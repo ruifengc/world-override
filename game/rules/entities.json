@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "base_cost": 5,
+  "appearances": {
+    "angel": "Winged angel with halo and feather effects",
+    "drone": "Small hovering mechanical drone",
+    "wisp": "Floating spirit or magical orb",
+    "penguin": "Small black and white penguin pet",
+    "atlas": "Other creature or object built from a pixel atlas search"
+  },
+  "components": {
+    "glow": {
+      "description": "Emit constant light around the follower. Can open the first gate.",
+      "base_cost": 3,
+      "fields": {
+        "color": {"type": "color"},
+        "radius": {"type": "int", "min": 32, "max": 80, "step": 16, "unit_cost": 1}
+      }
+    },
+    "auto_attack": {
+      "description": "Automatically strike a nearby visible enemy in combat while following the player.",
+      "base_cost": 12,
+      "fields": {
+        "damage": {"type": "int", "min": 1, "max": 2, "step": 1, "unit_cost": 6},
+        "interval_ms": {"type": "int", "min": 1500, "max": 3000, "step": 500, "unit_cost": 2, "lower_is_stronger": true},
+        "range": {"type": "int", "min": 72, "max": 144, "step": 24, "unit_cost": 1}
+      }
+    },
+    "slow_on_hit": {
+      "description": "Slow only the enemy hit by the companion, 20 percent per strength level.",
+      "requires": "auto_attack",
+      "base_cost": 3,
+      "fields": {
+        "strength": {"type": "int", "min": 1, "max": 2, "step": 1, "unit_cost": 2},
+        "seconds": {"type": "int", "min": 1, "max": 3, "step": 1, "unit_cost": 2}
+      }
+    }
+  }
+}

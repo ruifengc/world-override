@@ -1,0 +1,7 @@
+/pixel-art-16x16-1.4m.zip
+/.creator-data/
+/game/.godot/
+/build/
+__pycache__/
+.env
+/.venv/

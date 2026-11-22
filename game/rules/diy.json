@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "max_rules": 3,
+  "max_actions": 4,
+  "events": ["attack", "hit", "jump", "dash", "parry"],
+  "conditions": ["always", "airborne", "grounded"],
+  "cooldown_ms": [600, 6000],
+  "operations": {
+    "spawn": {
+      "description": "Create a temporary visible Pixel Art Atlas object, optionally with light. The id is local to this event and can be used by later actions.",
+      "cost": 5,
+      "fields": {
+        "id": ["handle"], "search": ["search"], "motion": ["enum", "placed", "forward"],
+        "color": ["color"], "radius": ["int", 0, 80], "duration_ms": ["int", 1000, 5000]
+      }
+    },
+    "scale_over_time": {
+      "description": "Animate the visual size of a previously spawned object from start_pct to end_pct, over duration_ms.",
+      "cost": 3,
+      "fields": {
+        "target": ["reference"], "start_pct": ["int", 25, 200], "end_pct": ["int", 25, 300],
+        "duration_ms": ["int", 250, 4500]
+      }
+    },
+    "player_buff": {
+      "description": "Apply a temporary player buff when this rule fires, independently of any item spawn.",
+      "cost": 7,
+      "fields": {
+        "effect": ["enum", "haste", "invulnerable"], "strength": ["int", 1, 3],
+        "duration_ms": ["int", 250, 1500]
+      }
+    },
+    "platform": {
+      "description": "Make a solid one-way foothold if there is space beneath or in front of the avatar.",
+      "cost": 9,
+      "fields": {
+        "width": ["int", 24, 56], "placement": ["enum", "below", "ahead"], "color": ["color"],
+        "duration_ms": ["int", 2000, 5000]
+      }
+    }
+  }
+}

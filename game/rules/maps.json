@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "themes": ["neon_city", "industrial", "garden"],
+  "weather": ["clear", "drizzle", "rain", "storm"],
+  "max_rooms": 4,
+  "min_segments": 2,
+  "max_segments": 6,
+  "gap": [0, 48],
+  "rise": [-16, 22],
+  "width": [56, 144],
+  "cumulative_rise": [-24, 60],
+  "base_cost": 4,
+  "room_cost": 4,
+  "segment_cost": 1,
+  "base_reward": 3,
+  "room_reward": 3
+}

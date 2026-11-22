@@ -1,0 +1,13 @@
+[project]
+name = "world-override"
+version = "0.1.0"
+description = "Game backend for World Override"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["aether[live]"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+aether = { git = "https://github.com/ruifengc/aether.git", rev = "2eb24dab49d53b2d1e76bbec4ef966e17dfb894f" }

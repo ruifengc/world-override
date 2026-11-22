@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "max_active": 8,
+  "effect_graph": {
+    "version": 2,
+    "events": ["install", "interval", "pickup", "field_tick"],
+    "visual_layers": {
+      "max_layers": 4,
+      "cost": 2,
+      "fields": {"id": "id", "search": "search", "tint": "color", "count": [1, 24], "radius_pct": [0, 180], "spin_deg_s": [-720, 720], "size": [4, 48], "flash": ["none", "tick", "hit"]}
+    },
+    "max_rules": 12,
+    "max_actions": 8,
+    "timer_ms": [16, 86400000],
+    "max_vfx": 2,
+    "buff_rules": {
+      "events": ["land", "dash_end", "wall_kick", "hurt", "shield_hit"],
+      "lifecycle": ["buff_applied", "buff_tick", "buff_expired"],
+      "conditions": ["grounded", "airborne", "health_below_half"],
+      "targets": {"player": ["haste", "jump", "invulnerable", "defense"], "enemy": ["slow", "vulnerable"], "area": ["slow", "vulnerable"]},
+      "pricing": {"duration_step": 500, "uptime_weight": 8},
+      "minimum_tick_ms": 100
+    },
+    "operations": {
+      "play_vfx": {"cost": 3, "fields": {"id": "id", "effect": ["ice/frost-nova", "fire/fire-ring", "lightning/ball-lightning", "arcane/magic-circle-cast", "impacts/bullet-impact", "holy/feather-burst", "shadow/black-hole", "nature/leaf-storm"], "color": "color", "seed": [0, 65535], "size": [16, 144], "anchor": ["player", "event"]}},
+      "apply_buff": {"cost": 5, "fields": {"id": "id", "target": ["player", "enemy", "area"], "effect": ["haste", "jump", "invulnerable", "defense", "slow", "vulnerable"], "strength": [1, 3], "ms": [100, 600000], "every_ms": [0, 600000]}},
+      "damage_target": {"cost": 4, "fields": {"damage_milli": [100, 10000]}},
+      "absorb_damage": {"cost": 4, "fields": {"points": [1, 100], "ms": [16, 86400000]}},
+      "spawn_pickup": {"cost": 3, "fields": {"id": "id", "search": "search", "color": "color", "ms": [0, 86400000]}},
+      "modify_health": {"cost": 3, "fields": {"amount": [1, 100]}},
+      "spawn_field": {"cost": 5, "fields": {"id": "id", "anchor": ["player", "point"], "style": ["flame", "energy", "mist"], "color": "color", "radius": [8, 240], "light_radius": [0, 240], "every_ms": [16, 86400000], "ms": [0, 86400000]}},
+      "area_damage": {"cost": 4, "fields": {"damage_milli": [100, 10000]}}
+    },
+    "pricing": {"shield_per_point": 2, "shield_rate_ms": 12000, "shield_uptime": 10, "health_per_point": 4, "healing_rate_ms": 9000, "field_radius_step": 24, "field_permanent": 3, "area_rate": 16, "area_strength_step": 250, "area_size_step": 2304}
+  },
+  "events": ["guard_confirmed", "parry", "jump", "dash", "attack", "hit", "projectile_hit"],
+  "operations": {
+    "guard_window": {"cost": 2, "fields": {"start_ms": [16, 60], "end_ms": [125, 210]}},
+    "reflect": {"cost": 3, "fields": {"speed": [200, 450]}},
+    "recoil": {"cost": 2, "fields": {"speed": [25, 120], "ms": [40, 140]}},
+    "invulnerable": {"cost": 5, "fields": {"ms": [80, 300]}},
+    "slow_time": {"cost": 5, "fields": {"ms": [100, 700]}},
+    "expose": {"cost": 5, "fields": {"ms": [250, 1500]}},
+    "projectile": {"cost": 7, "fields": {"id": "id", "search": "search", "color": "color", "speed": [100, 280], "ms": [400, 1800]}},
+    "status": {"cost": 5, "fields": {"effect": ["haste", "jump", "slow"], "strength": [1, 3], "ms": [250, 2000]}}
+  },
+  "default": {
+    "version": 1,
+    "id": "perfect_parry",
+    "rules": [
+      {"event": "guard_confirmed", "cooldown_ms": 0, "actions": [
+        {"op": "guard_window", "start_ms": 24, "end_ms": 175},
+        {"op": "reflect", "speed": 350},
+        {"op": "recoil", "speed": 86, "ms": 90},
+        {"op": "invulnerable", "ms": 280},
+        {"op": "slow_time", "ms": 610},
+        {"op": "expose", "ms": 1300}
+      ]}
+    ]
+  }
+}

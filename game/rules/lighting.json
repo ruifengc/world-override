@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "modes": {"attached": 8, "follow": 11, "placed": 6, "thrown": 10},
+  "screen": {"cost": 5, "position_min": 0, "position_max": 100},
+  "radius_min": 44,
+  "radius_max": 172,
+  "radius_per_point": 10,
+  "permanent_cost": 4,
+  "duration_min": 8,
+  "duration_max": 45,
+  "seconds_per_point": 12
+}

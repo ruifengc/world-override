@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>世界覆写 · World Override</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090d17;color:#eee7e4;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif}body{touch-action:none}#canvas{display:block;margin:0;padding:0;border:0}#canvas:focus{outline:none}#status{position:fixed;inset:0;display:flex;align-items:flex-end;overflow:hidden;background:#0b101b}#status-splash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.85}#status-splash.show-image--false{display:none}#status::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,22,.82),rgba(8,12,22,.18) 72%),linear-gradient(0deg,rgba(8,12,22,.96),transparent 68%);pointer-events:none}.content{position:relative;z-index:1;width:min(580px,calc(100% - 48px));margin:0 0 clamp(28px,9vh,88px) clamp(24px,8vw,100px)}.eyebrow{color:#82dcd2;font-size:11px;letter-spacing:.24em;margin:0 0 14px}.title{font-size:clamp(38px,7vw,76px);line-height:1;margin:0;font-weight:750;letter-spacing:.09em;text-shadow:0 2px 24px #080c16}.english{color:#f3a698;font-size:clamp(11px,1.6vw,15px);letter-spacing:.3em;margin:12px 0 34px}.loading-row{display:flex;justify-content:space-between;align-items:center;color:#c4c5cd;font-size:12px;letter-spacing:.08em;margin-bottom:10px}progress{display:block;appearance:none;width:100%;height:3px;border:0;background:#45505a}progress::-webkit-progress-bar{background:#45505a}progress::-webkit-progress-value{background:#81dfd2}progress::-moz-progress-bar{background:#81dfd2}progress:not([value]){opacity:.5}#notice{display:none;line-height:1.6;font-size:13px;color:#ffd1c7;white-space:pre-wrap;overflow-wrap:anywhere}button{display:none;margin-top:14px;padding:8px 16px;color:#fff;background:#342b39;border:1px solid #ef9d8f;cursor:pointer;font:inherit}button:focus-visible{outline:2px solid #81dfd2;outline-offset:3px}noscript{position:fixed;z-index:3;bottom:10px;left:24px;color:#ffd1c7}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas">浏览器不支持 Canvas。</canvas>
+<noscript>请启用 JavaScript 后重新加载。</noscript>
+<div id="status">
+<img id="status-splash" class="$GODOT_SPLASH_CLASSES" src="$GODOT_SPLASH" alt="">
+<div class="content">
+<p class="eyebrow">SYSTEM // REWRITE IN PROGRESS</p>
+<h1 class="title">世界覆写</h1>
+<p class="english">WORLD OVERRIDE</p>
+<div id="loading"><div class="loading-row"><span>正在进入封锁区</span><span id="percent">准备中</span></div><progress id="progress" aria-label="游戏加载进度"></progress></div>
+<div id="notice" role="alert"></div>
+<button id="reload" type="button">重新加载</button>
+</div></div>
+<script src="$GODOT_URL"></script>
+<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+(function () {
+ const overlay = document.getElementById('status');
+ const progress = document.getElementById('progress');
+ const percent = document.getElementById('percent');
+ const notice = document.getElementById('notice');
+ const reload = document.getElementById('reload');
+ reload.addEventListener('click', () => window.location.reload());
+ function fail(err) {
+  console.error(err);
+  document.getElementById('loading').style.display = 'none';
+  notice.textContent = '无法启动游戏。\n' + (err instanceof Error ? err.message : String(err || '未知错误'));
+  notice.style.display = 'block'; reload.style.display = 'inline-block';
+ }
+ const missing = Engine.getMissingFeatures({threads: GODOT_THREADS_ENABLED});
+ if (missing.length) {
+  if (GODOT_CONFIG.serviceWorker && GODOT_CONFIG.ensureCrossOriginIsolationHeaders && 'serviceWorker' in navigator) {
+   let registration;
+   try { registration = navigator.serviceWorker.getRegistration(); }
+   catch (err) { registration = Promise.reject(err); }
+   Promise.race([registration.then(existing => {
+    if (existing != null) throw new Error('Service worker already exists.');
+    return engine.installServiceWorker();
+   }), new Promise(resolve => setTimeout(resolve, 2000))])
+    .then(() => window.location.reload()).catch(fail);
+  } else fail('浏览器缺少所需功能：' + missing.join(', '));
+ } else {
+  engine.startGame({onProgress: function(current, total) {
+   if (current > 0 && total > 0) {
+    progress.max = total; progress.value = current;
+    percent.textContent = Math.min(100, Math.floor(current / total * 100)) + '%';
+   } else { progress.removeAttribute('value'); percent.textContent = '准备中'; }
+  }}).then(() => { overlay.remove(); }, fail);
+ }
+}());
+</script>
+</body>
+</html>

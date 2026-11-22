@@ -1,0 +1,31 @@
+config_version=5
+
+[application]
+config/name="World Override"
+config/icon="res://assets/branding/icon.png"
+run/main_scene="res://district.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/image="res://assets/branding/loading.png"
+boot_splash/bg_color=Color(0.028, 0.04, 0.065, 1)
+
+[autoload]
+BackgroundMusic="*res://scripts/background_music.gd"
+
+[display]
+window/size/viewport_width=480
+window/size/viewport_height=270
+window/size/window_width_override=960
+window/size/window_height_override=540
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+window/handheld/orientation=4
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.025, 0.028, 0.065, 1)
